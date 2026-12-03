@@ -1,0 +1,26 @@
+# Troubleshooting exercise: copy this file to .github/workflows/codeql-broken.yml
+# (drop the .txt), push it, and diagnose why the scan fails.
+name: "CodeQL (broken on purpose)"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java
+          build-mode: none
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4

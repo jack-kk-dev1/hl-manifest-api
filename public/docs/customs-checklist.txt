@@ -1,0 +1,5 @@
+Harborline customs checklist (sample document)
+
+1. Container id matches the manifest
+2. Seal number recorded at the gate
+3. Hazard class declared

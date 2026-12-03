@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "HarborlineLint",
+          "informationUri": "https://harborline.example/tools/harborline-lint",
+          "semanticVersion": "1.4.0",
+          "rules": [
+            {
+              "id": "HLL001",
+              "name": "ShellCommandBuiltFromRequest",
+              "shortDescription": { "text": "Shell command built from request data" },
+              "fullDescription": { "text": "A shell command is assembled from request data without validation, which lets callers run their own commands." },
+              "helpUri": "https://harborline.example/tools/harborline-lint/rules/HLL001",
+              "properties": {
+                "tags": ["security", "external/cwe/cwe-078"],
+                "precision": "high",
+                "security-severity": "9.1"
+              }
+            },
+            {
+              "id": "HLL002",
+              "name": "FilePathBuiltFromRequest",
+              "shortDescription": { "text": "File path built from request data" },
+              "fullDescription": { "text": "A file path is assembled from request data without checking that it stays inside the intended folder." },
+              "helpUri": "https://harborline.example/tools/harborline-lint/rules/HLL002",
+              "properties": {
+                "tags": ["security", "external/cwe/cwe-022"],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "HLL003",
+              "name": "UnpinnedActionVersion",
+              "shortDescription": { "text": "Workflow action not pinned to a commit" },
+              "fullDescription": { "text": "A workflow uses an action by tag instead of a full commit SHA." },
+              "helpUri": "https://harborline.example/tools/harborline-lint/rules/HLL003",
+              "properties": {
+                "tags": ["security", "external/cwe/cwe-829"],
+                "precision": "medium",
+                "security-severity": "3.7"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "HLL001",
+          "level": "error",
+          "message": { "text": "The command passed to exec() includes the 'host' query parameter." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "src/routes/tools.js", "uriBaseId": "%SRCROOT%" },
+                "region": { "startLine": 11, "startColumn": 3, "endColumn": 40 }
+              }
+            }
+          ],
+          "partialFingerprints": { "primaryLocationLineHash": "hll001-tools-ping-1" }
+        },
+        {
+          "ruleId": "HLL002",
+          "level": "error",
+          "message": { "text": "The path passed to sendFile() includes the 'file' query parameter." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "src/routes/docs.js", "uriBaseId": "%SRCROOT%" },
+                "region": { "startLine": 12, "startColumn": 3, "endColumn": 45 }
+              }
+            }
+          ],
+          "partialFingerprints": { "primaryLocationLineHash": "hll002-docs-download-1" }
+        },
+        {
+          "ruleId": "HLL003",
+          "level": "warning",
+          "message": { "text": "Action 'actions/checkout@v3' is referenced by tag, not by commit SHA." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": ".github/workflows/ci.yml", "uriBaseId": "%SRCROOT%" },
+                "region": { "startLine": 16, "startColumn": 9, "endColumn": 33 }
+              }
+            }
+          ],
+          "partialFingerprints": { "primaryLocationLineHash": "hll003-ci-checkout-1" }
+        }
+      ]
+    }
+  ]
+}

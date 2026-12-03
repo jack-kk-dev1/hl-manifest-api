@@ -1,0 +1,20 @@
+{
+  "name": "hl-manifest-api",
+  "version": "1.0.0",
+  "description": "Harborline Logistics cargo manifest API (GH-500 lab starter, intentionally vulnerable)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15",
+    "minimist": "1.2.0",
+    "pg": "8.11.3"
+  }
+}

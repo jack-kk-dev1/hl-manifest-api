@@ -1,0 +1,125 @@
+From 3d6523c2961652ec5d3e548f99f1379f1677f06f Mon Sep 17 00:00:00 2001
+From: Lab Author <lab@example.com>
+Date: Fri, 27 Nov 2026 12:24:38 +0530
+Subject: [PATCH] Add YAML config loader
+
+---
+ package-lock.json        | 42 ++++++++++++++++++++++++++++++++++++++++
+ package.json             |  1 +
+ src/lib/config-loader.js | 11 +++++++++++
+ 3 files changed, 54 insertions(+)
+ create mode 100644 src/lib/config-loader.js
+
+diff --git a/package-lock.json b/package-lock.json
+index 3e69504..2b78975 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -10,6 +10,7 @@
+       "license": "MIT",
+       "dependencies": {
+         "express": "4.17.1",
++        "js-yaml": "3.13.0",
+         "lodash": "4.17.15",
+         "minimist": "1.2.0",
+         "pg": "8.11.3"
+@@ -31,6 +32,15 @@
+         "node": ">= 0.6"
+       }
+     },
++    "node_modules/argparse": {
++      "version": "1.0.10",
++      "resolved": "https://registry.npmjs.org/argparse/-/argparse-1.0.10.tgz",
++      "integrity": "sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==",
++      "license": "MIT",
++      "dependencies": {
++        "sprintf-js": "~1.0.2"
++      }
++    },
+     "node_modules/array-flatten": {
+       "version": "1.1.1",
+       "resolved": "https://registry.npmjs.org/array-flatten/-/array-flatten-1.1.1.tgz",
+@@ -157,6 +167,19 @@
+       "integrity": "sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==",
+       "license": "MIT"
+     },
++    "node_modules/esprima": {
++      "version": "4.0.1",
++      "resolved": "https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz",
++      "integrity": "sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==",
++      "license": "BSD-2-Clause",
++      "bin": {
++        "esparse": "bin/esparse.js",
++        "esvalidate": "bin/esvalidate.js"
++      },
++      "engines": {
++        "node": ">=4"
++      }
++    },
+     "node_modules/etag": {
+       "version": "1.8.1",
+       "resolved": "https://registry.npmjs.org/etag/-/etag-1.8.1.tgz",
+@@ -286,6 +309,19 @@
+         "node": ">= 0.10"
+       }
+     },
++    "node_modules/js-yaml": {
++      "version": "3.13.0",
++      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-3.13.0.tgz",
++      "integrity": "sha512-pZZoSxcCYco+DIKBTimr67J6Hy+EYGZDY/HCWC+iAEA9h1ByhMXAIVUXMcMFpOCxQ/xjXmPI2MkDL5HRm5eFrQ==",
++      "license": "MIT",
++      "dependencies": {
++        "argparse": "^1.0.7",
++        "esprima": "^4.0.0"
++      },
++      "bin": {
++        "js-yaml": "bin/js-yaml.js"
++      }
++    },
+     "node_modules/lodash": {
+       "version": "4.17.15",
+       "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.17.15.tgz",
+@@ -643,6 +679,12 @@
+       "integrity": "sha512-JvdAWfbXeIGaZ9cILp38HntZSFSo3mWg6xGcJJsd+d4aRMOqauag1C63dJfDw7OaMYwEbHMOxEZ1lqVRYP2OAw==",
+       "license": "ISC"
+     },
++    "node_modules/sprintf-js": {
++      "version": "1.0.3",
++      "resolved": "https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.0.3.tgz",
++      "integrity": "sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==",
++      "license": "BSD-3-Clause"
++    },
+     "node_modules/statuses": {
+       "version": "1.5.0",
+       "resolved": "https://registry.npmjs.org/statuses/-/statuses-1.5.0.tgz",
+diff --git a/package.json b/package.json
+index 7150154..aea1757 100644
+--- a/package.json
++++ b/package.json
+@@ -13,6 +13,7 @@
+   },
+   "dependencies": {
+     "express": "4.17.1",
++    "js-yaml": "3.13.0",
+     "lodash": "4.17.15",
+     "minimist": "1.2.0",
+     "pg": "8.11.3"
+diff --git a/src/lib/config-loader.js b/src/lib/config-loader.js
+new file mode 100644
+index 0000000..d43de0b
+--- /dev/null
++++ b/src/lib/config-loader.js
+@@ -0,0 +1,11 @@
++'use strict';
++
++const fs = require('fs');
++const yaml = require('js-yaml');
++
++// Load dock office settings from a YAML file.
++function loadConfig(file) {
++  return yaml.load(fs.readFileSync(file, 'utf8'));
++}
++
++module.exports = { loadConfig };
+-- 
+2.43.0
+
